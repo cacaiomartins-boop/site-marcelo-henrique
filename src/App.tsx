@@ -8,6 +8,7 @@ import Terapia from "./components/Terapia";
 import SobreMim from "./components/SobreMim";
 import ComoFunciona from "./components/ComoFunciona";
 import Opinioes from "./components/Opinioes";
+import Faq from "./components/Faq";
 import Rodape from "./components/Rodape";
 import WhatsAppFloat from "./components/WhatsAppFloat";
 
@@ -34,10 +35,11 @@ export default function App() {
       <Header t={t} />
       <main id="conteudo">
         <Hero t={t} />
-        <Terapia t={t} />
         <SobreMim t={t} />
-        <Opinioes t={t} />
+        <Terapia t={t} />
         <ComoFunciona t={t} />
+        <Opinioes t={t} />
+        <Faq t={t} />
       </main>
       <Rodape t={t} />
       <WhatsAppFloat />

@@ -144,6 +144,33 @@ html.lenis body {
   }
 }
 
+/* Perguntas frequentes (details nativo): ícone + que vira - ao abrir */
+.faq-mais::before,
+.faq-mais::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.faq-mais::before {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+}
+.faq-mais::after {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+}
+.faq-item[open] .faq-mais::after {
+  transform: scaleY(0);
+}
+.faq-item[open] > p {
+  animation: opinioes-entra 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Opiniões que aparecem ao clicar em "Ver mais" */
 @keyframes opinioes-entra {
   from {

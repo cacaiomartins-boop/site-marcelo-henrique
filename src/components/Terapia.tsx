@@ -5,7 +5,7 @@ import { Em, WhatsAppButton } from "./ui";
 export default function Terapia({ t }: { t: Content }) {
   const c = t.terapia;
   return (
-    <section id="terapia" className="section-pad fit-section relative isolate overflow-clip bg-ivory">
+    <section id="terapia" className="section-pad fit-section relative isolate overflow-clip bg-paper">
       <div className="container-site lg:grid lg:grid-cols-12">
         <div className="lg:col-span-8 lg:col-start-5">
           <h2 data-split className="h2-section max-w-[22ch]">

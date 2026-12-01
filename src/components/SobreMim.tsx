@@ -21,7 +21,7 @@ export default function SobreMim({ t }: { t: Content }) {
   };
 
   return (
-    <section id="sobre-mim" className="section-pad fit-section bg-paper">
+    <section id="sobre-mim" className="section-pad fit-section bg-ivory">
       <div className="container-site grid items-center gap-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-16">
         <div data-reveal className="relative mx-auto w-full max-w-[24rem] lg:mx-0 lg:max-w-[min(26rem,calc((100svh-12rem)*0.8))]">
           <img

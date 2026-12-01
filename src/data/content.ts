@@ -7,15 +7,16 @@ export type Content = {
   idioma: string;
   menu: { terapia: string; sobreMim: string; opinioes: string; comoFunciona: string };
   botoes: { agendar: string; agendarSua: string; contato: string; verApresentacao: string };
-  hero: { titulo: string; texto1: string; texto2: string };
+  hero: { titulo: string; texto1: string; texto2: string; itens: string[] };
   terapia: { titulo: string; paragrafos: string[]; listaTitulo: string; lista: string[]; fechamento: string };
   sobreMim: { titulo: string; paragrafos: string[]; video: { titulo: string; duracao: string } };
   comoFunciona: {
     titulo: string;
-    intro: string;
-    itens: { rotulo: string; valor: string }[];
+    itens: string[];
+    comecar: { titulo: string; passos: { titulo: string; texto: string }[] };
     texto: string;
   };
+  faq: { titulo: string; intro: string; itens: { pergunta: string; resposta: string }[] };
   opinioes: {
     titulo: string;
     nota: string;
@@ -46,6 +47,11 @@ export const pt: Content = {
     texto1:
       "A terapia pode ser um lugar para olhar com mais cuidado para si mesmo, compreender suas experiências e descobrir outras possibilidades de estar no mundo.",
     texto2: "Um espaço de escuta e diálogo, construído a partir da sua própria experiência.",
+    itens: [
+      "Acompanhamento individual para adultos.",
+      "Atendimento online.",
+      "Sessões em português, espanhol e inglês.",
+    ],
   },
   terapia: {
     titulo: "Uma terapia que parte da *sua experiência.*",
@@ -75,17 +81,35 @@ export const pt: Content = {
   },
   comoFunciona: {
     titulo: "Como funciona *o acompanhamento?*",
-    intro: "Os atendimentos são realizados de forma on-line, em português, espanhol ou inglês, e destinados a adultos.",
     itens: [
-      { rotulo: "Modalidade", valor: "On-line" },
-      { rotulo: "Público", valor: "Adultos" },
-      { rotulo: "Duração", valor: "Aproximadamente 50 minutos" },
-      { rotulo: "Frequência", valor: "Geralmente semanal" },
-      { rotulo: "Idiomas", valor: "Português, espanhol e inglês" },
-      { rotulo: "Investimento", valor: "R$ 220 / € 50 por sessão" },
+      "Atendimento individual para adultos.",
+      "Sessões online por videochamada.",
+      "Duração aproximada de 50 minutos.",
+      "Frequência habitual semanal.",
+      "Atendimento em português, espanhol e inglês.",
+      "Investimento: R$ 220 / € 50 por sessão.",
     ],
-    texto:
-      "O primeiro encontro é uma conversa experimental, sem custo, para nos conhecermos e conversarmos sobre o que você busca no acompanhamento.",
+    comecar: {
+      titulo: "Como começar?",
+      passos: [
+        {
+          titulo: "Entre em contato",
+          texto: "Envie uma mensagem pelo WhatsApp para conversarmos sobre seu interesse em iniciar um acompanhamento.",
+        },
+        { titulo: "Agendamos um horário", texto: "Combinamos um dia e horário para nosso primeiro encontro." },
+        {
+          titulo: "Temos nossa primeira conversa",
+          texto:
+            "O encontro acontece online. É um momento para nos conhecermos, você compartilhar um pouco do que está vivendo e conhecer minha maneira de trabalhar.",
+        },
+        {
+          titulo: "Decidimos os próximos passos",
+          texto:
+            "Depois dessa conversa, podemos avaliar juntos se faz sentido dar continuidade ao acompanhamento.",
+        },
+      ],
+    },
+    texto: "O primeiro encontro é uma conversa experimental, sem custo.",
   },
   // Opiniões copiadas do perfil do Doctoralia, sem alterações (texto, nome/abreviação e data originais).
   opinioes: {
@@ -294,6 +318,53 @@ export const pt: Content = {
         texto: [
           "O Marcelo consegue trazer com clareza e de forma direta os pontos, as consultas são leves e bem administrada",
         ],
+      },
+    ],
+  },
+  faq: {
+    titulo: "Perguntas frequentes",
+    intro:
+      "Começar um processo de acompanhamento pode despertar dúvidas. Reuni algumas perguntas que podem ajudar você a compreender melhor como funciona esse trabalho e o que esperar dos encontros.",
+    itens: [
+      {
+        pergunta: "Como saber se este é o momento de começar uma terapia?",
+        resposta:
+          "Não é necessário estar passando por uma crise ou ter um problema específico. Às vezes, a busca começa quando sentimos que algo já não faz sentido como antes, quando certas situações se repetem ou quando desejamos compreender melhor nossa maneira de viver e nos relacionar.",
+      },
+      {
+        pergunta: "Preciso saber exatamente o que falar nos encontros?",
+        resposta:
+          "Não. Você não precisa chegar com tudo organizado ou saber explicar o que está acontecendo. Muitas vezes, começamos justamente pela dificuldade de encontrar palavras para aquilo que estamos vivendo. A conversa acontece no seu ritmo.",
+      },
+      {
+        pergunta: "Como funciona a primeira conversa?",
+        resposta:
+          "É um momento para nos conhecermos. Você poderá compartilhar um pouco do que está vivendo, falar sobre o que motivou sua busca e conhecer minha maneira de trabalhar. Também será uma oportunidade para esclarecer dúvidas e perceber se existe identificação com a proposta.",
+      },
+      {
+        pergunta: "Como são realizados os atendimentos online?",
+        resposta:
+          "Os encontros acontecem por videochamada, em horário previamente combinado. É importante estar em um ambiente reservado, com privacidade e tranquilidade para conversar.",
+      },
+      {
+        pergunta: "Com que frequência acontecem os encontros?",
+        resposta:
+          "A frequência habitual é semanal. A regularidade permite dar continuidade às questões que surgem e acompanhar como elas se relacionam com as experiências do cotidiano.",
+      },
+      {
+        pergunta: "Quanto tempo dura um processo terapêutico?",
+        resposta:
+          "Não existe um prazo único. Cada pessoa chega com uma história e questões próprias. O processo acontece de maneira singular, sem um percurso ou resultado previamente determinado.",
+      },
+      {
+        pergunta: "A terapia é um espaço para receber conselhos?",
+        resposta:
+          "A proposta não é oferecer respostas prontas ou dizer o que alguém deve fazer. É construir um espaço de diálogo e reflexão para compreender melhor as experiências, os sentidos que elas assumem e as possibilidades que podem surgir.",
+      },
+      {
+        pergunta: "Posso começar mesmo sem saber exatamente o que estou vivendo?",
+        resposta:
+          "Sim. Nem sempre conseguimos identificar ou nomear aquilo que nos inquieta. O acompanhamento também pode ser um espaço para explorar essas experiências e compreender, aos poucos, o que está se apresentando.",
       },
     ],
   },

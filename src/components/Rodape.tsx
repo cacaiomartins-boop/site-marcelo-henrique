@@ -4,7 +4,7 @@ import { Em, IconMail, IconWhatsApp, WhatsAppButton } from "./ui";
 
 export default function Rodape({ t }: { t: Content }) {
   return (
-    <div className="bg-paper">
+    <div className="bg-ivory">
       <footer
         data-theme="dark"
         data-footer-panel

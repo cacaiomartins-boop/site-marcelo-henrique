@@ -7,10 +7,10 @@ export default function Header({ t }: { t: Content }) {
   const [open, setOpen] = useState(false);
 
   const links = [
-    { href: "#terapia", label: t.menu.terapia },
     { href: "#sobre-mim", label: t.menu.sobreMim },
-    { href: "#opinioes", label: t.menu.opinioes },
+    { href: "#terapia", label: t.menu.terapia },
     { href: "#como-funciona", label: t.menu.comoFunciona },
+    { href: "#opinioes", label: t.menu.opinioes },
   ];
 
   // Menu aberto: trava a rolagem e fecha com Esc
