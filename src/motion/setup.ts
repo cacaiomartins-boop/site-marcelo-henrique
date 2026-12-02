@@ -13,7 +13,7 @@ gsap.ticker.lagSmoothing(0);
 export { gsap, ScrollTrigger, SplitText };
 
 // Para testar as animações em um navegador com "reduzir movimento" ligado: abrir o site com ?motion=1
-const forceMotion = new URLSearchParams(window.location.search).get("motion") === "1";
+const forceMotion = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("motion") === "1";
 if (forceMotion) document.documentElement.classList.add("force-motion");
 
 export const reduceMotion = () => !forceMotion && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
